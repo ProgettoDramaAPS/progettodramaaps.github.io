@@ -4,6 +4,7 @@ data: 2026-10-31
 orario: "18:00"
 luogo: "Bocciofila Parco Caselli — Via Giovanni Caselli 54, Roma 00149 (dentro il parco, accanto all'area giochi)"
 prenotabile: true
+chiusuraPrenotazioni: 2026-10-31T18:30:00+01:00
 tema: "esoterico"
 immagine: "/foto/eventi/soffritto-esoterico-logo.jpg"
 riassunto: "Soffritto torna e cambia pelle, per una notte sola."

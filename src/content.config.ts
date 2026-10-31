@@ -19,6 +19,9 @@ const eventi = defineCollection({
     riassunto: z.string().optional(),
     prenotabile: z.boolean().optional().default(false),
     postiMax: z.number().int().positive().optional(),
+    // Data e ora di chiusura delle prenotazioni, con fuso (es. 2026-10-31T18:30:00+01:00).
+    // Se manca, le prenotazioni si chiudono quando il build trova la data dell'evento passata.
+    chiusuraPrenotazioni: z.coerce.date().optional(),
     // Palette alternativa per la pagina del singolo evento (es. "esoterico": nero e oro).
     tema: z.enum(['esoterico']).optional(),
   }),

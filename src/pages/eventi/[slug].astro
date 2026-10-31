@@ -19,7 +19,12 @@ const dataFormattata = entry.data.data
   : undefined;
 
 const oggi = new Date();
-const eventoPassato = entry.data.data ? entry.data.data < oggi : false;
+const chiusura = entry.data.chiusuraPrenotazioni;
+const eventoPassato = chiusura
+  ? chiusura < oggi
+  : entry.data.data
+    ? entry.data.data < oggi
+    : false;
 ---
 
 <Layout titolo={entry.data.titolo} tema={entry.data.tema}>
@@ -37,7 +42,7 @@ const eventoPassato = entry.data.data ? entry.data.data < oggi : false;
     eventoPassato ? (
       <p class="prenotazioni-chiuse">Le prenotazioni per questo evento sono chiuse.</p>
     ) : (
-      <PrenotazioneForm slug={entry.id} titoloEvento={entry.data.titolo} postiMax={entry.data.postiMax} />
+      <PrenotazioneForm slug={entry.id} titoloEvento={entry.data.titolo} postiMax={entry.data.postiMax} chiusura={chiusura} />
     )
   )}
 </Layout>

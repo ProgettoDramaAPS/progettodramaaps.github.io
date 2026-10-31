@@ -11,14 +11,17 @@ interface Props {
   slug: string;
   titoloEvento: string;
   postiMax?: number;
+  chiusura?: Date;
 }
-const { slug, titoloEvento, postiMax } = Astro.props;
+const { slug, titoloEvento, postiMax, chiusura } = Astro.props;
+const chiusuraMs = chiusura ? chiusura.getTime() : null;
 
 const idForm = `prenota-${slug}`;
 const idErrore = `${idForm}-errore`;
 const idSuccesso = `${idForm}-successo`;
 const idSubmit = `${idForm}-invia`;
 const idEsauriti = `${idForm}-esauriti`;
+const idChiuse = `${idForm}-chiuse`;
 const idConsenso = `${idForm}-consenso`;
 const idPrivacy = `${idForm}-privacy`;
 ---
@@ -56,6 +59,7 @@ const idPrivacy = `${idForm}-privacy`;
   <MessaggioSuccesso id={idSuccesso} titolo="Prenotazione ricevuta" testo="Grazie! Ti aspettiamo." />
 
   <p class="esauriti" id={idEsauriti} style="display: none;">Posti esauriti per questo evento.</p>
+  <p class="esauriti" id={idChiuse} style="display: none;">Le prenotazioni per questo evento sono chiuse.</p>
 
   <FinestraPrivacy
     id={idPrivacy}
@@ -91,6 +95,8 @@ const idPrivacy = `${idForm}-privacy`;
     idSuccesso,
     idSubmit,
     idEsauriti,
+    idChiuse,
+    chiusuraMs,
   }}
 >
   const form = document.getElementById(idForm);
@@ -98,7 +104,24 @@ const idPrivacy = `${idForm}-privacy`;
   const errorMsg = document.getElementById(idErrore);
   const successPanel = document.getElementById(idSuccesso);
   const esauritiMsg = document.getElementById(idEsauriti);
+  const chiuseMsg = document.getElementById(idChiuse);
   const personeInput = form.querySelector('input[name="persone"]');
+
+  // Il sito è statico: all'ora di chiusura nessuno lo ripubblica, quindi il
+  // modulo si chiude da solo nel browser (anche se la pagina è già aperta).
+  function prenotazioniChiuse() {
+    return chiusuraMs !== null && Date.now() >= chiusuraMs;
+  }
+  function chiudiModulo() {
+    form.style.display = 'none';
+    esauritiMsg.style.display = 'none';
+    chiuseMsg.style.display = 'block';
+  }
+  if (prenotazioniChiuse()) {
+    chiudiModulo();
+  } else if (chiusuraMs !== null) {
+    setTimeout(chiudiModulo, chiusuraMs - Date.now());
+  }
 
   // Il numero di posti rimasti non viene mostrato al pubblico: resta visibile
   // solo internamente, aprendo il foglio Google. Qui si usa solo per decidere
@@ -122,11 +145,16 @@ const idPrivacy = `${idForm}-privacy`;
       console.warn('Controllo posti non riuscito:', err);
     }
   }
-  controllaPosti();
+  if (!prenotazioniChiuse()) controllaPosti();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorMsg.style.display = 'none';
+
+    if (prenotazioniChiuse()) {
+      chiudiModulo();
+      return;
+    }
 
     if (!form.checkValidity()) {
       form.reportValidity();

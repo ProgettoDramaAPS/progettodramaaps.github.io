@@ -4,7 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 import EventoCard from '../../components/eventi/EventoCard.astro';
 
 const tutti = await getCollection('eventi');
+// Le date degli eventi valgono mezzanotte (UTC): confrontandole con l'inizio di oggi,
+// un evento resta tra i "prossimi" per tutto il suo giorno e passa ai "Passati" il giorno dopo.
 const oggi = new Date();
+oggi.setUTCHours(0, 0, 0, 0);
 
 // Un evento senza data resta tra i "prossimi" finché non gli viene data una data:
 // non possiamo sapere se è passato o no, quindi non lo archiviamo mai da soli.
