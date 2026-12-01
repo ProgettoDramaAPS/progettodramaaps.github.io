@@ -17,7 +17,14 @@ function ottieniFoglio() {
       'Persone',
       'Consenso privacy',
       'Versione informativa',
+      'Tesserato',
+      'Livello di gioco',
     ]);
+  }
+  // Colonne aggiunte dopo (dicembre 2026, Gamenight): se il foglio esisteva già
+  // senza queste intestazioni, le scriviamo in coda senza toccare le altre.
+  if (foglio.getLastColumn() < 10) {
+    foglio.getRange(1, 9, 1, 2).setValues([['Tesserato', 'Livello di gioco']]);
   }
   return foglio;
 }
@@ -34,6 +41,8 @@ function doPost(e) {
     p.persone || '',
     p.consenso || '',
     p.informativaVersione || '',
+    p.tesserato || '',
+    p.livelloGioco || '',
   ]);
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
     ContentService.MimeType.JSON

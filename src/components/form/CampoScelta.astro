@@ -1,0 +1,67 @@
+---
+// Domanda a scelta singola (pallini): es. "Sei tesserato?" Sì / No.
+// Mattoncino condiviso: ogni domanda a scelta singola del sito usa questo componente.
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  opzioni: string[];
+  required?: boolean;
+  optional?: boolean;
+}
+const { id, name, label, opzioni, required = false, optional = false } = Astro.props;
+---
+
+<fieldset class="campo-scelta" id={id}>
+  <legend>
+    {label}
+    {optional && <span class="facoltativo"> (facoltativo)</span>}
+  </legend>
+  <div class="opzioni">
+    {
+      opzioni.map((opzione) => (
+        <label class="opzione">
+          <input type="radio" name={name} value={opzione} required={required} />
+          {opzione}
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<style>
+  .campo-scelta {
+    border: 0;
+    padding: 0;
+    margin: 0 0 20px;
+  }
+  legend {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    padding: 0;
+  }
+  .facoltativo {
+    font-weight: 400;
+    color: var(--color-ink-muted);
+  }
+  .opzioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  .opzione {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .opzione input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--color-accent);
+  }
+</style>

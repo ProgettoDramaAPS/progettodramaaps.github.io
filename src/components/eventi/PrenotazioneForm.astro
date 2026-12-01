@@ -1,5 +1,6 @@
 ---
 import Campo from '../form/Campo.astro';
+import CampoScelta from '../form/CampoScelta.astro';
 import CasellaPrivacy from '../form/CasellaPrivacy.astro';
 import PulsanteInvio from '../form/PulsanteInvio.astro';
 import MessaggioErrore from '../form/MessaggioErrore.astro';
@@ -12,8 +13,16 @@ interface Props {
   titoloEvento: string;
   postiMax?: number;
   chiusura?: Date;
+  domandeExtra?: ('tesserato' | 'livelloGioco')[];
 }
-const { slug, titoloEvento, postiMax, chiusura } = Astro.props;
+const { slug, titoloEvento, postiMax, chiusura, domandeExtra = [] } = Astro.props;
+const chiediTesserato = domandeExtra.includes('tesserato');
+const chiediLivello = domandeExtra.includes('livelloGioco');
+
+// Elenco dei dati raccolti, per l'informativa: cambia se l'evento ha domande in più.
+const datiRaccolti = ['nome e cognome', 'e-mail', 'numero di persone'];
+if (chiediTesserato) datiRaccolti.push('se si è già soci');
+if (chiediLivello) datiRaccolti.push('livello di gioco, se indicato');
 const chiusuraMs = chiusura ? chiusura.getTime() : null;
 
 const idForm = `prenota-${slug}`;
@@ -41,6 +50,12 @@ const idPrivacy = `${idForm}-privacy`;
       min={1}
       value="1"
     />
+    {chiediTesserato && (
+      <CampoScelta id={`${idForm}-tesserato`} name="tesserato" label="Sei già tesserato/a con Progetto Drama?" opzioni={['Sì', 'No']} required />
+    )}
+    {chiediLivello && (
+      <CampoScelta id={`${idForm}-livello`} name="livelloGioco" label="Qual è il tuo livello di gioco?" opzioni={['Principiante', 'Medio', 'Esperto']} optional />
+    )}
 
     <CasellaPrivacy id={idConsenso} name="consenso" value="Presa visione e accettazione">
       Dichiaro di aver preso visione dell'<button type="button" class="link-btn" data-apri-privacy={idPrivacy}
@@ -67,7 +82,7 @@ const idPrivacy = `${idForm}-privacy`;
     titolo="Informativa sul trattamento dei dati personali (prenotazione evento)"
   >
     <p>
-      I dati raccolti con questo modulo (nome e cognome, e-mail, numero di persone) sono trattati da
+      I dati raccolti con questo modulo ({datiRaccolti.join(', ')}) sono trattati da
       Progetto Drama APS per organizzare la partecipazione a questo evento e comunicare eventuali
       variazioni, come previsto al punto 5 dell'informativa privacy generale dell'Associazione
       (&ldquo;Iscrizione e gestione della partecipazione a eventi e attività, anche di persone non

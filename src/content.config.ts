@@ -22,6 +22,10 @@ const eventi = defineCollection({
     // Data e ora di chiusura delle prenotazioni, con fuso (es. 2026-10-31T18:30:00+01:00).
     // Se manca, le prenotazioni si chiudono quando il build trova la data dell'evento passata.
     chiusuraPrenotazioni: z.coerce.date().optional(),
+    // Domande in più nel modulo di prenotazione, solo per questo evento.
+    // "tesserato": Sei tesserato/a? Sì/No (obbligatoria)
+    // "livelloGioco": livello di gioco principiante/medio/esperto (facoltativa)
+    domandeExtra: z.array(z.enum(['tesserato', 'livelloGioco'])).optional().default([]),
     // Palette alternativa per la pagina del singolo evento (es. "esoterico": nero e oro).
     tema: z.enum(['esoterico']).optional(),
   }),

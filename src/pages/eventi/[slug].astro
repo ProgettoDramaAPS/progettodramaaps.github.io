@@ -42,7 +42,7 @@ const eventoPassato = chiusura
     eventoPassato ? (
       <p class="prenotazioni-chiuse">Le prenotazioni per questo evento sono chiuse.</p>
     ) : (
-      <PrenotazioneForm slug={entry.id} titoloEvento={entry.data.titolo} postiMax={entry.data.postiMax} chiusura={chiusura} />
+      <PrenotazioneForm slug={entry.id} titoloEvento={entry.data.titolo} postiMax={entry.data.postiMax} chiusura={chiusura} domandeExtra={entry.data.domandeExtra} />
     )
   )}
 </Layout>
