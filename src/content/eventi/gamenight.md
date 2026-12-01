@@ -15,12 +15,12 @@ Gamenight alla Bocciofila! 🀄🎲
 Lunedì 7 dicembre (dalle 19) la Bocciofila di Parco Caselli si trasforma in una Ludoteca. 👾
 Ci saranno tanti giochi da provare, per tutti i gusti!
 
-Non siete esperti o non avete mai giocato a nessuno dei giochi proposti? Non ti preoccupare, ci saranno i ragazzi delle Superchicche per consigliarvi i giochi più adatti ai vostri gusti, spiegare i regolamenti, chiarire ogni dubbio e fare due chiacchiere.
+Non hai esperienza o non hai mai giocato a nessuno dei giochi proposti? Non ti preoccupare, ci saranno i ragazzi delle Superchicche per consigliarti i giochi più adatti ai tuoi gusti, spiegare i regolamenti, chiarire ogni dubbio e fare due chiacchiere.
 
-Da soli, in coppia o in gruppo: non importa! Vi aiuteremo a trovare il tavolo giusto, formando gruppi in base alle vostre preferenze e proponendo giochi adatti al tavolo.
+Vieni senza compagnia, in coppia o in gruppo: non importa! Ti aiuteremo a trovare il tavolo giusto, formando gruppi in base alle tue preferenze e proponendo giochi adatti al tavolo.
 
 Ingresso con tessera associativa di Progetto Drama APS e contributo di €3.
 
 Non serve conoscere i regolamenti, basta avere voglia di giocare! 🕹️🎯
 
-Prenotazione gradita: trovate il modulo qui sotto.
+Prenotazione gradita: trovi il modulo qui sotto.
